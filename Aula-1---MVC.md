@@ -3,7 +3,7 @@
 * Tudo em ruby são objetos. O número 1 é um objeto do tipo Fixnum e possui métodos.
 * Todo objeto possui o método methods que retorna uma lista dos seus métodos.
 * Os métodos podem receber parâmetros e nesse caso o parênteses é opcional
-* Os métodos em ruby podem receber um bloco como parâmetro e.g. `5.times{ Dictionary.sample }`
+* Os métodos em ruby podem receber um bloco como parâmetro
 
 [Rails](http://rubyonrails.org/) é um framework em ruby para escrever programas na web.
 
