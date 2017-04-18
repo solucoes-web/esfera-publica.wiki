@@ -34,18 +34,18 @@ require 'rails_helper'
 RSpec.feature "ItemWorkflows", type: :feature do
   before :each do
     clean_db
-    @feed = (build(:feed, url: "http://example.org")).save(validate: false)
+    (@feed = build(:feed)).save(validate: false)
     @item = create(:item, feed: @feed, name: "title")
   end
 
   scenario "list items" do
     visit items_path
-    expect(page).to have_content("title")
+    expect(page).to have_content(@item.name)
   end
 
   scenario "list feed items" do
     visit items_path @feed.id
-    expect(page).to have_content("title")
+    expect(page).to have_content(@item.name)
   end
 end
 
@@ -74,17 +74,19 @@ end
 ```
 ```ruby
 RSpec.describe Feed, type: :model do
+ before :each do
+    clean_db
+    (@feed = build(:feed)).save(validate: false)
+    @item = create(:item, feed: @feed)
+  end
+
   it "has many items" do
-    (feed = build(:feed)).save(validate: false)
-    item = create(:item, feed: feed)
-    expect(feed.items).to eq [item]
+    expect(@feed.items).to eq [@item]
   end
 
   it "items depend on feed to exist" do
-    (feed = build(:feed)).save(validate: false)
-    item = create(:item, feed: feed)
     expect do
-      feed.destroy
+      @feed.destroy
     end.to change{Item.count}.by -1
   end
 end
