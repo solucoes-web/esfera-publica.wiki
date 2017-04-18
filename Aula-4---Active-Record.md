@@ -53,7 +53,7 @@ end
 
 Precisamos então criar uma tabela com essas características:
 
-`rails g migration items name:string summary:string published_at:datetime guid:string feed:references`
+`rails g model item name:string summary:string published_at:datetime guid:string feed:references`
 
 E não se esqueça de aplicar as mudanças:
 
