@@ -22,14 +22,8 @@ end
 class Feed < ApplicationRecord
   has_many :items,  dependent: :destroy
   validates :url, :name, presence: true
-  validate :persistency_of_url
-
-  def persistency_of_url
-    if url_changed? && self.persisted? # não permite mudar o URL de um registro
-      errors.add(:url, "Mudar o URL não é permitido")
-    end
-  end
-end
+ 
+  # aqui tem a parte que vimos na outra aula
 ```
 
 Ou seja, supomos que exista uma relação de N para 1 entre itens e feeds. Indicamos que essa relação é de dependência, pois queremos destruir os itens cujo feed for destruído.
