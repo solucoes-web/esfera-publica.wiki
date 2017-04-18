@@ -91,3 +91,5 @@ RSpec.describe Feed, type: :model do
   end
 end
 ```
+
+Falta criar o controlador e a view. Veja como isso fico no [código]().
