@@ -223,8 +223,7 @@ Criaremos um formulário que envia uma requisição GET com os atributos necess�
   </span>
 <% end %>
 ```
-
-Vamos incluir estes formulários em uma barra de navegação:
+Cada formulário foi criado em um pedaço de uma view chamado [partial](http://guides.rubyonrails.org/layouts_and_rendering.html#using-partials). Vamos incluir estes partials em uma barra de navegação:
 ```ruby
 # app/views/application/_navbar.html.erb
 <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
@@ -245,7 +244,7 @@ Vamos incluir estes formulários em uma barra de navegação:
 </nav>
 ```
 
-Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, mas com parâmetros um pouco distintos:
+Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, mas com parâmetros um pouco distintos. Para resolver isso usaremos a função [content_for](http://guides.rubyonrails.org/layouts_and_rendering.html#using-the-content-for-method):
 ```ruby
 # app/views/items/index.html.erb
 <%= content_for :navbar_filters do %>
@@ -261,7 +260,7 @@ Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, ma
 <% end %>
 ```
 
-Por fim vamos incluir a barra de navegação no layout principal:
+Por fim vamos incluir a barra de navegação no [layout](guides.rubyonrails.org/layouts_and_rendering.html) da aplicação:
 
 ```ruby
 # app/views/layouts/application.html.erb
