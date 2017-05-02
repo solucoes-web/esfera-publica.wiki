@@ -4,3 +4,4 @@ Esfera Pública é uma aplicação web concebida como exemplo para a matéria de
 * [[Aula 2 - Testes]]
 * [[Aula 3 - Controladores de versão]]
 * [[Aula 4 - Active Record]]
+* [[Aula 5 - Scopes]]
