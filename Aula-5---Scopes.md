@@ -131,6 +131,8 @@ Note que os escopos geram consultas SQL que podem ser compostas antes de gerar u
 ...
 ```
 
+# Busca por Palavra-Chave e Filtro por Data de Publicação
+
 Vamos agora usar esses escopos para gerar duas novas funcionalidades: a capacidade de filtrar os itens por palavras-chaves e por data de publicação. Para tanto, vamos primeiro gerar os testes de alto nível:
 
 ```ruby
