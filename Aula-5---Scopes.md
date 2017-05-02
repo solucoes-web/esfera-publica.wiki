@@ -47,6 +47,7 @@ class Item < ApplicationRecord
   }
 
  private
+  # se a data não estiver em um formato específico, dispara uma exceção
   def self.strip_date(date)
     begin
       return Date.strptime(date, "%d/%m/%Y")
@@ -192,7 +193,7 @@ RSpec.feature "Calendar", type: :feature do
 end
 ```
 
-Criaremos um formulário que envia uma requisição GET com os atributos necessários para fazer uma busca e para filtrar o resultado pela data:
+Criaremos um formulário que envia uma requisição GET com os atributos necessários para fazer uma busca e para filtrar o resultado pela data. Os __hidden fields__ do formulário guardam parâmetros que gostaríamos de acumular na consulta (e.g. quero poder filtrar por data uma busca específica):
 
 ```erb
 <!-- app/views/application/_search.html.erb -->
@@ -280,6 +281,7 @@ Agora resta apenas programar os controladores para responder às requisições:
    begin
      @search = Item.cumulative_filters(params)
    rescue Exception => e
+     # caso alguma exceção seja disparada, redireciona para index e imprime os erros na tela
      redirect_to items_path, error: e.message
      return
    end
