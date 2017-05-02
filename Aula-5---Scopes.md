@@ -192,8 +192,8 @@ end
 
 Criaremos um formulário que envia uma requisição GET com os atributos necessários para fazer uma busca e para filtrar o resultado pela data:
 
-```ruby
-# app/views/application/_search.html.erb
+```html
+<!-- app/views/application/_search.html.erb -->
 <%= form_tag send(locals[:path]), method: 'get', id: "search", class: "navbar-form navbar-left", role: "search" do %>
   <div class="form-group">
     <% [:calendar, :feed].each do |f| %>
@@ -208,7 +208,7 @@ Criaremos um formulário que envia uma requisição GET com os atributos necess�
   </span>
 <% end %>
 
-# app/views/application/_calendar.html.erb
+<!-- app/views/application/_calendar.html.erb -->
 <%= form_tag items_path, method: 'get', id: "calendar", class: "navbar-form navbar-left", role: "calendar" do %>
   <div class="form-group">
     <% [:serch, :feed].each do |f| %>
@@ -224,7 +224,7 @@ Criaremos um formulário que envia uma requisição GET com os atributos necess�
 <% end %>
 ```
 Cada formulário foi criado em um pedaço de uma view chamado [partial](http://guides.rubyonrails.org/layouts_and_rendering.html#using-partials). Vamos incluir estes partials em uma barra de navegação:
-```ruby
+```html
 # app/views/application/_navbar.html.erb
 <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
   <div class="container">
@@ -245,15 +245,15 @@ Cada formulário foi criado em um pedaço de uma view chamado [partial](http://g
 ```
 
 Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, mas com parâmetros um pouco distintos. Para resolver isso usaremos a função [content_for](http://guides.rubyonrails.org/layouts_and_rendering.html#using-the-content-for-method):
-```ruby
-# app/views/items/index.html.erb
+```html
+<!-- app/views/items/index.html.erb -->
 <%= content_for :navbar_filters do %>
   <%= render 'application/search', locals: {path: 'items_path'} %>
   <%= render 'application/calendar', locals: {disabled?: false} %>
 <% end %>
 ...
 
-# app/views/feeds/index.html.erb
+<!-- app/views/feeds/index.html.erb -->
 <%= content_for :navbar_filters do %>
   <%= render 'application/search', locals: {path: 'feeds_path'} %>
   <%= render 'application/calendar', locals: {disabled?: true} %>
@@ -262,8 +262,8 @@ Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, ma
 
 Por fim vamos incluir a barra de navegação no [layout](guides.rubyonrails.org/layouts_and_rendering.html) da aplicação:
 
-```ruby
-# app/views/layouts/application.html.erb
+```html
+<!-- app/views/layouts/application.html.erb -->
 ...
 <body>
   <%= render 'navbar' %>
