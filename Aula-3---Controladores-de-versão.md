@@ -41,6 +41,8 @@ Existem diversas estratégias para usar o git como controlador de versão. Usare
 * O código é testado (podemos inclusive usar uma ferramenta para testar automática como o travis)
 * Finalmente fazemos o merge mantendo o ramo master sempre íntegro e fechamos a issue
 
+## Exemplo
+
 No exemplo da aula criamos uma [issue para uma nova funcionalidade](https://github.com/solucoes-web/esfera-publica/issues/1), a saber, extrair informações básicas dos feeds. Criamos então um novo ramo chamado [basic-info](https://github.com/solucoes-web/esfera-publica/tree/basic-info) e começamos a escrever o código:
 
 Criamos dois testes de funcionalidade. Uma testa o caso em que o usuário passou um endereço de uma página que aponta para um RSS e no segundo passou um endereço de um RSS. O VCR serve para gravarmos o resultado da requisição para obter resultados consistentes e mais rápidos nas consultas futuras:
