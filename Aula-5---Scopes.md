@@ -192,7 +192,7 @@ end
 
 Criaremos um formulário que envia uma requisição GET com os atributos necessários para fazer uma busca e para filtrar o resultado pela data:
 
-```html
+```erb
 <!-- app/views/application/_search.html.erb -->
 <%= form_tag send(locals[:path]), method: 'get', id: "search", class: "navbar-form navbar-left", role: "search" do %>
   <div class="form-group">
@@ -224,8 +224,8 @@ Criaremos um formulário que envia uma requisição GET com os atributos necess�
 <% end %>
 ```
 Cada formulário foi criado em um pedaço de uma view chamado [partial](http://guides.rubyonrails.org/layouts_and_rendering.html#using-partials). Vamos incluir estes partials em uma barra de navegação:
-```html
-# app/views/application/_navbar.html.erb
+```erb
+<!-- app/views/application/_navbar.html.erb -->
 <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
   <div class="container">
     <div class="navbar-header">
@@ -245,7 +245,7 @@ Cada formulário foi criado em um pedaço de uma view chamado [partial](http://g
 ```
 
 Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, mas com parâmetros um pouco distintos. Para resolver isso usaremos a função [content_for](http://guides.rubyonrails.org/layouts_and_rendering.html#using-the-content-for-method):
-```html
+```erb
 <!-- app/views/items/index.html.erb -->
 <%= content_for :navbar_filters do %>
   <%= render 'application/search', locals: {path: 'items_path'} %>
@@ -262,7 +262,7 @@ Tanto o índice de feeds quanto de itens deve gerar uma barra de navegação, ma
 
 Por fim vamos incluir a barra de navegação no [layout](guides.rubyonrails.org/layouts_and_rendering.html) da aplicação:
 
-```html
+```erb
 <!-- app/views/layouts/application.html.erb -->
 ...
 <body>
