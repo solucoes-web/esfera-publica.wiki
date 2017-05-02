@@ -10,6 +10,8 @@ Uma [associação](http://guides.rubyonrails.org/association_basics.html) entre 
 
 ![has_many_through](http://guides.rubyonrails.org/images/has_many_through.png)
 
+## Itens
+
 No exemplo na sala de aula construímos uma nova tabela (__items__) que se relaciona com a tabela __feeds__ da seguinte forma:
 
 ```ruby
