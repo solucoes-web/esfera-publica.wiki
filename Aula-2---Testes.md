@@ -10,6 +10,8 @@ Criamos uma aplicação rails usando um [template](http://bit.ly/2nAVbPi) que in
 
 ![BDD](http://www.belatrixsf.com/wp-content/uploads/2015/02/graficobdd01.png)
 
+## Exemplo
+
 Começamos o desenvolvimento do projeto apresentado no começo usando o método BDD.
 
 Primeiro criamos um teste de alto nível para a funcionalidade _Feed Workflow_:
