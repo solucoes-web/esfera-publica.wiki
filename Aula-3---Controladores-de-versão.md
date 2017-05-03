@@ -112,3 +112,5 @@ end
 
 Com todos os testes passando é hora de fazer um pull request e um [merge](https://github.com/solucoes-web/esfera-publica/commit/8c5177819b2ee8b2456bff47a5c2270d6104f554).
 
+## Links
+* [Tutorial de GIT](http://gitimmersion.com/lab_01.html)
