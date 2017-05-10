@@ -6,3 +6,4 @@ Esfera Pública é uma aplicação web concebida como exemplo para a matéria de
 * [[Aula 4 - Active Record]]
 * [[Aula 5 - Scopes]]
 * [[Aula 6 - JQuery]]
+* [[Aula 7 - Associações Polimórficas]]
