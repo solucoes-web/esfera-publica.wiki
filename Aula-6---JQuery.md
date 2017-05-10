@@ -40,6 +40,6 @@ $(function (){
 });
 ```
 
-Primeiro carregamos as bibliotecas (o mais importante aqui é que carregamos apenas o datepicker do jquery-ui que é uma biblioteca bem grande). Em seguida esperamos a página carregar, então identificamos o elemento que queremos alterar (no caso está ele contém o id ```calendar-picker```) e por fim executamos a função ``datepicker``` passando a string ```dd/mm/yy``` para a opção ```dateFormat``` indicando o formato da data a ser inserida no campo.
+Primeiro carregamos as bibliotecas (o mais importante aqui é que carregamos apenas o datepicker do jquery-ui que é uma biblioteca bem grande). Em seguida esperamos a página carregar, então identificamos o elemento que queremos alterar (no caso está ele contém o id `calendar-picker`) e por fim executamos a função `datepicker` passando a string `dd/mm/yy` para a opção `dateFormat` indicando o formato da data a ser inserida no campo.
 
 Todos os testes passando :-)
